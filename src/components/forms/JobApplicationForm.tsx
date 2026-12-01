@@ -1,6 +1,7 @@
 'use client'
 
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
+import posthog from 'posthog-js'
 import { useState } from 'react'
 
 import { experienceOptions } from '@/collections/JobApplications'
@@ -40,6 +41,9 @@ export function JobApplicationForm({ jobId, jobTitle }: Props) {
       const w = window as unknown as { dataLayer?: unknown[] }
       w.dataLayer = w.dataLayer || []
       w.dataLayer.push({ event: 'job_application', job_title: jobTitle })
+      posthog.capture('job_application_submitted', {
+        job_id: jobId,
+      })
       setState('done')
     } catch (err) {
       setError((err as Error).message)

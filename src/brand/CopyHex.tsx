@@ -1,5 +1,6 @@
 'use client'
 
+import posthog from 'posthog-js'
 import { useState } from 'react'
 
 import { cn } from '@/lib/cn'
@@ -10,6 +11,9 @@ export function CopyHex({ value, className, children }: { value: string; classNa
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value)
+      posthog.capture('brand_value_copied', {
+        value_type: value.startsWith('#') ? 'hex' : 'token',
+      })
       setDone(true)
       setTimeout(() => setDone(false), 1400)
     } catch {

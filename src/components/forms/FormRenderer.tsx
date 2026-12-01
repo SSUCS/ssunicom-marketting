@@ -2,6 +2,7 @@
 
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import posthog from 'posthog-js'
 import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
@@ -78,6 +79,10 @@ export function FormRenderer({ form, confirmation, redirectTo }: Props) {
       const w = window as unknown as { dataLayer?: unknown[] }
       w.dataLayer = w.dataLayer || []
       w.dataLayer.push({ event: 'generate_lead', form_name: form.title })
+      posthog.capture('lead_form_submitted', {
+        form_id: form.id,
+        confirmation_type: form.confirmationType,
+      })
       if (form.confirmationType === 'redirect' && redirectTo) {
         router.push(redirectTo)
         return

@@ -1,5 +1,8 @@
+import { after } from 'next/server'
+
 import { experienceOptions } from '@/collections/JobApplications'
 import { getPayloadClient } from '@/lib/payload'
+import { loggerProvider, posthogLogger, posthogLogSeverity } from '@/lib/posthog-logs'
 
 /** Vercel rejects request bodies above 4.5 MB, so the CV limit sits safely under it. */
 const MAX_CV_BYTES = 4 * 1024 * 1024
@@ -84,6 +87,12 @@ export async function POST(request: Request) {
     })
   } catch (err) {
     payload.logger.error({ err }, 'Job application could not be saved')
+    posthogLogger.emit({
+      body: 'Job application save failed',
+      severityNumber: posthogLogSeverity.ERROR,
+      attributes: { 'http.route': '/next/apply', outcome: 'failed' },
+    })
+    after(() => loggerProvider.forceFlush().catch(() => {}))
     if (resumeId) await payload.delete({ collection: 'resumes', id: resumeId }).catch(() => {})
     // Payload inspects the file's contents, so a renamed or damaged file is refused here.
     if (!resumeId && file && (err as Error).name === 'ValidationError') {
@@ -91,6 +100,13 @@ export async function POST(request: Request) {
     }
     return fail('We could not save your application. Please try again.', 500)
   }
+
+  posthogLogger.emit({
+    body: 'Job application saved',
+    severityNumber: posthogLogSeverity.INFO,
+    attributes: { 'http.route': '/next/apply', outcome: 'saved' },
+  })
+  after(() => loggerProvider.forceFlush().catch(() => {}))
 
   return Response.json({ ok: true })
 }
