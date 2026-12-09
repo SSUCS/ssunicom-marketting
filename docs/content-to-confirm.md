@@ -10,7 +10,7 @@ The starter content was written so the site reads as finished. Some details belo
 | Office hours | Mon–Sat, 10:00–19:00 IST. Delivery teams work around the clock. | Contact page |
 | Founded | 2016 | About page stats and story |
 | Careers email | careers@ssunicomservice.com | Careers page, job pages |
-| LinkedIn | https://www.linkedin.com/company/ssunicomservice | Footer, Organization schema |
+| LinkedIn | https://www.linkedin.com/company/ss-universal-communication-services | Footer, Organization schema |
 | Google Maps link | (empty) | Add your Business Profile link |
 
 Confirmed and correct: phone +91 97947 74773, email info@ssunicomservice.com, legal name SS Universal Communication Services Pvt Ltd, Kanpur.

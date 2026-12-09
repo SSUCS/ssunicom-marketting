@@ -370,7 +370,7 @@ async function seed(payload: Payload) {
       },
       hours: 'Mon–Sat, 10:00–19:00 IST. Delivery teams work around the clock.',
       foundingYear: 2016,
-      socials: [{ platform: 'linkedin', url: 'https://www.linkedin.com/company/ssunicomservice' }],
+      socials: [{ platform: 'linkedin', url: 'https://www.linkedin.com/company/ss-universal-communication-services' }],
       titleTemplate: '%s | SSUCS',
       defaultTitle: 'SSUCS: Business Process Outsourcing Company in India',
       defaultDescription:
