@@ -84,7 +84,7 @@ export default function LogoPage() {
         </div>
       </Block>
 
-      <Block title="Download" intro="SVG files scale to any size. The full logo uses the Figtree typeface for the name, so install Figtree before opening it in a design tool.">
+      <Block title="Download" intro="SVG files scale to any size. Every part of the logo is a vector shape, with no fonts or strokes, so it looks the same in a browser, Figma or Illustrator at any zoom or size.">
         <ul className="grid gap-3 sm:grid-cols-2">
           {Object.entries(LOGO_FILES).map(([file, f]) => (
             <li key={file}>

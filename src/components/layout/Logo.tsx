@@ -15,11 +15,18 @@ export const MARK_STOPS = {
   light: ['#6cc6c0', '#a2ddd8', '#aae8d3'],
 } as const
 
-export function LogoMark({ className, tone = 'dark' }: { className?: string; tone?: 'dark' | 'light' }) {
-  const id = `ssu-mark-${tone}`
+// The full logo is the crown mark and the name SSUCS, nothing else (no tagline or legal name). The name is
+// Figtree ExtraBold converted to outlines (60 units, -0.025em tracking, baseline 88, caps centred on the mark),
+// so the logo is one fixed shape everywhere: nothing waits for a font, and design tools import it as vectors.
+export const LOGO_VIEWBOX = '8 20 351 94'
+export const WORDMARK_PATH = 'M188.48 88.72Q185.42 88.72 182.63 87.91Q179.84 87.1 177.59 85.69Q175.34 84.28 173.9 82.51Q172.46 80.74 172.1 78.7L181.64 76Q182.3 77.74 183.95 79.03Q185.6 80.32 188.12 80.38Q190.58 80.44 192.23 79.24Q193.88 78.04 193.88 76.12Q193.88 74.62 192.71 73.48Q191.54 72.34 189.38 71.74L183.44 70.24Q180.32 69.46 178.01 67.78Q175.7 66.1 174.41 63.67Q173.12 61.24 173.12 58.12Q173.12 52.06 177.14 48.67Q181.16 45.28 188.48 45.28Q192.5 45.28 195.5 46.39Q198.5 47.5 200.63 49.66Q202.76 51.82 204.02 55.06L194.54 57.88Q194.06 56.26 192.47 54.94Q190.88 53.62 188.36 53.62Q185.84 53.62 184.43 54.76Q183.02 55.9 183.02 58.06Q183.02 59.56 184.16 60.55Q185.3 61.54 187.28 62.02L193.22 63.52Q198.32 64.78 201.17 68.23Q204.02 71.68 204.02 76.06Q204.02 80.02 202.19 82.84Q200.36 85.66 196.88 87.19Q193.4 88.72 188.48 88.72ZM223.16 88.72Q220.1 88.72 217.31 87.91Q214.52 87.1 212.27 85.69Q210.02 84.28 208.58 82.51Q207.14 80.74 206.78 78.7L216.32 76Q216.98 77.74 218.63 79.03Q220.28 80.32 222.8 80.38Q225.26 80.44 226.91 79.24Q228.56 78.04 228.56 76.12Q228.56 74.62 227.39 73.48Q226.22 72.34 224.06 71.74L218.12 70.24Q215 69.46 212.69 67.78Q210.38 66.1 209.09 63.67Q207.8 61.24 207.8 58.12Q207.8 52.06 211.82 48.67Q215.84 45.28 223.16 45.28Q227.18 45.28 230.18 46.39Q233.18 47.5 235.31 49.66Q237.44 51.82 238.7 55.06L229.22 57.88Q228.74 56.26 227.15 54.94Q225.56 53.62 223.04 53.62Q220.52 53.62 219.11 54.76Q217.7 55.9 217.7 58.06Q217.7 59.56 218.84 60.55Q219.98 61.54 221.96 62.02L227.9 63.52Q233 64.78 235.85 68.23Q238.7 71.68 238.7 76.06Q238.7 80.02 236.87 82.84Q235.04 85.66 231.56 87.19Q228.08 88.72 223.16 88.72ZM260.3 88.78Q254.9 88.78 250.97 86.74Q247.04 84.7 244.94 80.95Q242.84 77.2 242.84 72.04L242.84 46L252.5 46L252.5 72.04Q252.5 74.44 253.46 76.18Q254.42 77.92 256.19 78.88Q257.96 79.84 260.42 79.84Q262.82 79.84 264.62 78.88Q266.42 77.92 267.38 76.18Q268.34 74.44 268.34 72.04L268.34 46L278 46L278 72.04Q278 77.2 275.87 80.95Q273.74 84.7 269.75 86.74Q265.76 88.78 260.3 88.78ZM303.02 88.72Q296.78 88.72 292.01 85.93Q287.24 83.14 284.51 78.25Q281.78 73.36 281.78 67Q281.78 60.64 284.51 55.75Q287.24 50.86 292.01 48.07Q296.78 45.28 303.02 45.28Q307.58 45.28 311.39 46.87Q315.2 48.46 317.99 51.34Q320.78 54.22 322.28 58L313.22 61.06Q312.32 58.96 310.79 57.4Q309.26 55.84 307.31 55Q305.36 54.16 303.02 54.16Q299.72 54.16 297.14 55.78Q294.56 57.4 293.12 60.31Q291.68 63.22 291.68 67Q291.68 70.78 293.15 73.69Q294.62 76.6 297.23 78.25Q299.84 79.9 303.2 79.9Q305.66 79.9 307.58 79Q309.5 78.1 310.91 76.48Q312.32 74.86 313.34 72.76L322.4 75.82Q320.96 79.66 318.14 82.57Q315.32 85.48 311.48 87.1Q307.64 88.72 303.02 88.72ZM340.58 88.72Q337.52 88.72 334.73 87.91Q331.94 87.1 329.69 85.69Q327.44 84.28 326 82.51Q324.56 80.74 324.2 78.7L333.74 76Q334.4 77.74 336.05 79.03Q337.7 80.32 340.22 80.38Q342.68 80.44 344.33 79.24Q345.98 78.04 345.98 76.12Q345.98 74.62 344.81 73.48Q343.64 72.34 341.48 71.74L335.54 70.24Q332.42 69.46 330.11 67.78Q327.8 66.1 326.51 63.67Q325.22 61.24 325.22 58.12Q325.22 52.06 329.24 48.67Q333.26 45.28 340.58 45.28Q344.6 45.28 347.6 46.39Q350.6 47.5 352.73 49.66Q354.86 51.82 356.12 55.06L346.64 57.88Q346.16 56.26 344.57 54.94Q342.98 53.62 340.46 53.62Q337.94 53.62 336.53 54.76Q335.12 55.9 335.12 58.06Q335.12 59.56 336.26 60.55Q337.4 61.54 339.38 62.02L345.32 63.52Q350.42 64.78 353.27 68.23Q356.12 71.68 356.12 76.06Q356.12 80.02 354.29 82.84Q352.46 85.66 348.98 87.19Q345.5 88.72 340.58 88.72Z'
+export const WORDMARK_FILL = { dark: '#13294b', light: '#ffffff' } as const
+
+// The crown's gradient and line work, shared by the mark on its own and the full logo.
+function MarkArt({ id, tone }: { id: string; tone: 'dark' | 'light' }) {
   const [a, b, c] = MARK_STOPS[tone]
   return (
-    <svg viewBox={MARK_VIEWBOX} className={className} aria-hidden="true">
+    <>
       <defs>
         <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="12" y1="110" x2="138" y2="24">
           <stop offset="0" stopColor={a} />
@@ -32,16 +39,23 @@ export function LogoMark({ className, tone = 'dark' }: { className?: string; ton
           <path key={d} d={d} />
         ))}
       </g>
+    </>
+  )
+}
+
+export function LogoMark({ className, tone = 'dark' }: { className?: string; tone?: 'dark' | 'light' }) {
+  return (
+    <svg viewBox={MARK_VIEWBOX} className={className} aria-hidden="true">
+      <MarkArt id={`ssu-mark-${tone}`} tone={tone} />
     </svg>
   )
 }
 
-// The full logo is the crown mark and the name SSUCS, nothing else (no tagline or legal name).
 export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-3', className)}>
-      <LogoMark tone={tone} className="h-9 w-auto shrink-0 sm:h-10" />
-      <span className={cn('text-[1.45rem] leading-none font-extrabold tracking-tight sm:text-[1.6rem]', tone === 'light' ? 'text-white' : 'text-navy-900')}>SSUCS</span>
-    </span>
+    <svg viewBox={LOGO_VIEWBOX} role="img" aria-label="SSUCS" className={cn('block h-9 w-auto shrink-0 sm:h-10', className)}>
+      <MarkArt id={`ssu-logo-${tone}`} tone={tone} />
+      <path d={WORDMARK_PATH} fill={WORDMARK_FILL[tone]} />
+    </svg>
   )
 }
