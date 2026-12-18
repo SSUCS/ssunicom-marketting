@@ -10,7 +10,7 @@ export default function LogoPage() {
       <PageHead
         eyebrow="Logo"
         title="The crown mark"
-        intro="Our mark is a line-drawn crown that also reads as a lotus: a promise of quality, drawn with an open, technical line. It comes in two tones, one for light backgrounds and one for dark."
+        intro="Our logo is the crown mark next to the name SSUCS. The crown is line-drawn and also reads as a lotus: a promise of quality, drawn with an open, technical line. It comes in two tones, one for light backgrounds and one for dark."
       />
 
       <Block title="Versions">
@@ -28,7 +28,9 @@ export default function LogoPage() {
             <LogoMark tone="light" className="h-24 w-auto" />
           </div>
         </div>
-        <p className="mt-4 text-muted">Use the full logo wherever there is room. Use the crown mark alone for favicons, app icons, social avatars and small stamps.</p>
+        <p className="mt-4 text-muted">
+          Use the full logo wherever there is room. Use the crown mark alone for favicons, app icons, social avatars and small stamps. The full logo is only the crown and SSUCS: don’t add a tagline, a place name or the registered company name to it.
+        </p>
       </Block>
 
       <Block title="Clear space and size" intro="Keep an empty margin around the logo equal to the height of the crown’s centre diamond (about a quarter of the mark’s height). Never print the mark smaller than these sizes.">
@@ -41,8 +43,8 @@ export default function LogoPage() {
           </div>
           <ul className="grid gap-3">
             {[
-              ['Full logo, screen', '120 px wide'],
-              ['Full logo, print', '30 mm wide'],
+              ['Full logo, screen', '90 px wide'],
+              ['Full logo, print', '22 mm wide'],
               ['Crown mark, screen', '24 px wide'],
               ['Crown mark, print', '8 mm wide'],
             ].map(([k, v]) => (

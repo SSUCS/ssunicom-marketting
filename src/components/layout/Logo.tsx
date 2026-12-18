@@ -36,16 +36,12 @@ export function LogoMark({ className, tone = 'dark' }: { className?: string; ton
   )
 }
 
+// The full logo is the crown mark and the name SSUCS, nothing else (no tagline or legal name).
 export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-3', className)}>
       <LogoMark tone={tone} className="h-9 w-auto shrink-0 sm:h-10" />
-      <span className="leading-none">
-        <span className={cn('block text-[1.3rem] font-extrabold tracking-tight', tone === 'light' ? 'text-white' : 'text-navy-900')}>SSUCS</span>
-        <span className={cn('mt-1 block text-[0.6rem] font-bold tracking-[0.18em] uppercase', tone === 'light' ? 'text-white/60' : 'text-ink/50')}>
-          Outsourcing · India
-        </span>
-      </span>
+      <span className={cn('text-[1.45rem] leading-none font-extrabold tracking-tight sm:text-[1.6rem]', tone === 'light' ? 'text-white' : 'text-navy-900')}>SSUCS</span>
     </span>
   )
 }

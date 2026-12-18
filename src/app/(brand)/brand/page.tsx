@@ -12,6 +12,19 @@ const PRINCIPLES = [
   { title: 'Rooted in India', text: 'Proud of where the work happens, and fluent with clients in the Middle East, India, the USA, the UK, Canada and Australia.' },
 ]
 
+const NAMES = [
+  {
+    use: 'Everywhere people meet the brand',
+    name: 'SSUCS',
+    text: 'In the logo, on the website, in proposals, on social media and on signage. Write it in capitals as one word, never S.S.U.C.S. or Ssucs.',
+  },
+  {
+    use: 'Only where the legal entity matters',
+    name: 'SS Universal Communication Services Pvt Ltd',
+    text: 'In contracts, invoices, policies and the website footer. It never appears in the logo.',
+  },
+]
+
 export default function BrandHome() {
   const core = COLOURS.map((c) => ({ ...c, hex: c.swatches.find((s) => s.step === c.main)!.hex }))
   return (
@@ -20,7 +33,7 @@ export default function BrandHome() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_10%,rgba(24,122,123,0.65),transparent_60%)]" />
         <div className="relative grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <p className="text-[0.72rem] font-bold tracking-[0.14em] text-brand-300 uppercase">SS Universal Communication Services Pvt Ltd</p>
+            <p className="text-[0.72rem] font-bold tracking-[0.14em] text-brand-300 uppercase">Brand guide</p>
             <h1 className="display mt-4 text-[2.6rem] text-white sm:text-[3.6rem]">The SSUCS brand</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
               How we look and sound, in one place. Use this guide when you build a web page, design a proposal, post on social media or brief a printer.
@@ -29,6 +42,18 @@ export default function BrandHome() {
           <LogoMark tone="light" className="hidden h-36 w-auto md:block" />
         </div>
       </div>
+
+      <Block title="Our name" intro="We are SSUCS. The registered company behind the brand is SS Universal Communication Services Pvt Ltd.">
+        <div className="grid gap-4 md:grid-cols-2">
+          {NAMES.map((n) => (
+            <div key={n.name} className="rounded-lg border border-line bg-white p-6">
+              <p className="text-sm font-semibold text-muted">{n.use}</p>
+              <h3 className="mt-1 text-lg">{n.name}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{n.text}</p>
+            </div>
+          ))}
+        </div>
+      </Block>
 
       <Block title="What the brand stands for">
         <div className="grid gap-4 md:grid-cols-3">
