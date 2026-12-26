@@ -4,7 +4,10 @@ import { pathFor } from '@/lib/paths'
 import { getPayloadClient } from '@/lib/payload'
 import { getCanonicalURL } from '@/lib/url'
 
-export const revalidate = 3600
+// Built on every request. With `revalidate = 3600` Vercel kept serving the copy made at the last
+// regeneration as a static file for days, so new and edited content was missing from the sitemap.
+// The site is small, so reading the CMS on each crawl is cheap and always current.
+export const dynamic = 'force-dynamic'
 
 type Row = { slug: string; updatedAt: string; meta?: { noIndex?: boolean | null } | null; open?: boolean | null }
 
